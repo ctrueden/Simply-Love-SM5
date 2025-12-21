@@ -7,8 +7,15 @@ local lifemeter_actor
 -- a "Surround" LifeMeter, which occupies the space behind the arrows,
 -- or a "Vertical" LifeMeter, which mimics the sizing and positioning used in ITG2.
 if SL.Global.GameMode == "ITG" then
-	local lifemeter_type = SL[ToEnumShortString(player)].ActiveModifiers.LifeMeterType or CustomOptionRow("LifeMeterType").Choices[1]
-	lifemeter_actor = LoadActor(lifemeter_type .. ".lua", player)
+	-- Check if we're in Oni mode (battery lifemeter)
+	local play_mode = GAMESTATE:GetPlayMode()
+	
+	if play_mode == "PlayMode_Oni" then
+		lifemeter_actor = LoadActor("Battery.lua", player)
+	else
+		local lifemeter_type = SL[ToEnumShortString(player)].ActiveModifiers.LifeMeterType or CustomOptionRow("LifeMeterType").Choices[1]
+		lifemeter_actor = LoadActor(lifemeter_type .. ".lua", player)
+	end
 end
 
 -- Casual doesn't have a LifeMeter, so in Casual GameMode,

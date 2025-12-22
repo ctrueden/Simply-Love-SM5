@@ -871,7 +871,7 @@ local Update = function(self, delta)
 
 		local items = {"IconChoiceCasual","IconChoiceITG"}
 		if SCREENMAN:GetTopScreen():GetName() == "ScreenSelectPlayMode2" then
-			items = {"IconChoiceRegular","IconChoiceMarathon", "IconChoiceEndless"}
+			items = {"IconChoiceRegular","IconChoiceMarathon", "IconChoiceEndless", "IconChoiceOni"}
 		end
 
 		local zm = 1

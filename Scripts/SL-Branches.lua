@@ -175,6 +175,7 @@ Branch.AfterHeartEntry = function()
 	local pm = ToEnumShortString(GAMESTATE:GetPlayMode())
 	if( pm == "Regular" ) then return "ScreenEvaluationStage" end
 	if( pm == "Nonstop" ) then return "ScreenEvaluationNonstop" end
+	if( pm == "Endless" ) then return "ScreenProfileSave" end
 	if( pm == "Oni" ) then return "ScreenEvaluationNonstop" end
 end
 
@@ -228,6 +229,10 @@ end
 Branch.AfterProfileSave = function()
 
 	if PREFSMAN:GetPreference("EventMode") then
+		return SelectMusicOrCourse()
+
+	elseif GAMESTATE:IsCourseMode() and ToEnumShortString(GAMESTATE:GetPlayMode()) == "Endless" then
+		-- Endless mode doesn't track scores, so skip ranking/summary screens
 		return SelectMusicOrCourse()
 
 	elseif GAMESTATE:IsCourseMode() then
